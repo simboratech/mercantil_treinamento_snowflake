@@ -4,19 +4,19 @@
 USE ROLE sysadmin;
 USE WAREHOUSE tb_de_wh;
 -- orders_v view
-CREATE OR REPLACE VIEW tb_101.analytics.orders_v
+CREATE OR REPLACE TABLE tb_101.analytics.orders
 COMMENT = 'Tasty Bytes Order Detail View'
     AS
 SELECT DATE(o.order_ts) AS date, * FROM tb_101.harmonized.orders_v o;
 
 -- customer_loyalty_metrics_v view
-CREATE OR REPLACE VIEW tb_101.analytics.customer_loyalty_metrics_v
+CREATE OR REPLACE TABLE tb_101.analytics.customer_loyalty_metrics
 COMMENT = 'Tasty Bytes Customer Loyalty Member Metrics View'
     AS
 SELECT * FROM tb_101.harmonized.customer_loyalty_metrics_v;
 
 -- truck_reviews_v view
-CREATE OR REPLACE VIEW tb_101.analytics.truck_reviews_v 
+CREATE OR REPLACE TABLE tb_101.analytics.truck_reviews 
     AS
 SELECT * FROM harmonized.truck_reviews_v;
 
@@ -24,13 +24,13 @@ GRANT USAGE ON SCHEMA tb_101.raw_support to ROLE tb_admin;
 GRANT SELECT ON TABLE tb_101.raw_support.truck_reviews TO ROLE tb_admin;
 
 -- view for streamlit app
-CREATE OR REPLACE VIEW tb_101.analytics.japan_menu_item_sales_feb_2022
+CREATE OR REPLACE TABLE tb_101.analytics.japan_menu_item_sales_feb_2022
 AS
 SELECT
     DISTINCT menu_item_name,
     date,
     order_total
-FROM analytics.orders_v
+FROM analytics.orders
 WHERE country = 'Japan'
     AND YEAR(date) = '2022'
     AND MONTH(date) = '2'
@@ -38,7 +38,7 @@ GROUP BY ALL
 ORDER BY date;
 
 -- Orders view for the Semantic Layer
-CREATE OR REPLACE VIEW tb_101.semantic_layer.orders_v
+CREATE OR REPLACE TABLE tb_101.semantic_layer.orders
 AS
 SELECT * FROM (
     SELECT
@@ -61,11 +61,10 @@ SELECT * FROM (
         quantity,
         order_total
     FROM tb_101.harmonized.orders_v
-)
-LIMIT 10000;
+);
 
 -- Customer Loyalty Metrics view for the Semantic Layer
-CREATE OR REPLACE VIEW tb_101.semantic_layer.customer_loyalty_metrics_v
+CREATE OR REPLACE TABLE tb_101.semantic_layer.customer_loyalty_metrics
 AS
 SELECT * FROM (
     SELECT
@@ -83,5 +82,4 @@ SELECT * FROM (
         cl.country
     ORDER BY
         cl.customer_id
-)
-LIMIT 10000;
+);
