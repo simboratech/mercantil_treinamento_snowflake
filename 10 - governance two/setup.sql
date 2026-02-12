@@ -1,7 +1,7 @@
 USE ROLE securityadmin;
 -- Additional Grants on semantic layer
-GRANT SELECT ON VIEW tb_101.semantic_layer.orders_v TO ROLE PUBLIC;
-GRANT SELECT ON VIEW tb_101.semantic_layer.customer_loyalty_metrics_v TO ROLE PUBLIC;
+GRANT SELECT ON VIEW tb_101.semantic_layer.orders TO ROLE PUBLIC;
+GRANT SELECT ON VIEW tb_101.semantic_layer.customer_loyalty_metrics TO ROLE PUBLIC;
 GRANT READ ON STAGE tb_101.semantic_layer.semantic_model_stage TO ROLE tb_admin;
 GRANT WRITE ON STAGE tb_101.semantic_layer.semantic_model_stage TO ROLE tb_admin;
 
