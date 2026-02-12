@@ -1,11 +1,11 @@
 // *************************************************************************************
-// Treinamento  : Bigdata com Snowflake - Turma 02                                     //
+// Treinamento  : Snowflake Essentials - Turma 01                                      //
 // Criação	    : por Rogério Ferreira & LS Treinamentos                               //                                            
 // Descrição	  : Laboratório para aprendizado de Manipulação de objetos no Snowflake  //
 // Origens		  : Base compartilhada pelo Snowflake para estudo e aprendizado          //
 //				                                                                             //
 // Mudanças		: 2025-10-02 por 'Rogério Ferreira'                                      //
-// Motivos      : 1) Treinamento Turma 02                                              //
+// Motivos      : 1) Treinamento Turma 01                                              //
 // Aprendizado  : 1) Configurar integração AWS S3                                      //
 //                2) Trabalhar com file formats                                        //
 //                3) Trabalhar com arquivos csv                                        //
